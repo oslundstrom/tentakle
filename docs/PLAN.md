@@ -29,7 +29,11 @@ server USB  <--micro USB (HID + power)--- Pico W: CircuitPython client
 
 ## Development
 - Install CircuitPython with the Pico plugged into the laptop.
-- Update code over Wi-Fi with CircuitPython's web workflow.
+- Update code over Wi-Fi with `scripts/deploy.sh <pico-ip>` (CircuitPython's web
+  workflow). This needs target mode, so that the USB drive is disabled.
+- Run both checks before deploying; CircuitPython lacks some CPython features:
+  `python3 -B -m unittest discover tests` and
+  `micropython tests/micropython_check.py`.
 - Logs come from the Pico's USB serial console in development mode. There is only
   one micro USB cable, so the debug probe is not used. SWD is only needed for a
   C rewrite.

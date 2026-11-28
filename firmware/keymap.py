@@ -1,0 +1,48 @@
+# Physical key position to USB HID usage code.
+#
+# Deskflow on an X11 server reports each key's X keycode, which is the Linux
+# evdev code plus 8. Forwarding positions means the target's own layout applies.
+
+X_OFFSET = 8
+
+# evdev code: HID usage
+_EVDEV = {
+    1: 0x29,  # Esc
+    # 1 2 3 4 5 6 7 8 9 0
+    2: 0x1E, 3: 0x1F, 4: 0x20, 5: 0x21, 6: 0x22,
+    7: 0x23, 8: 0x24, 9: 0x25, 10: 0x26, 11: 0x27,
+    12: 0x2D, 13: 0x2E, 14: 0x2A, 15: 0x2B,  # - = Backspace Tab
+    # Q W E R T Y U I O P
+    16: 0x14, 17: 0x1A, 18: 0x08, 19: 0x15, 20: 0x17,
+    21: 0x1C, 22: 0x18, 23: 0x0C, 24: 0x12, 25: 0x13,
+    26: 0x2F, 27: 0x30, 28: 0x28, 29: 0xE0,  # [ ] Enter LeftCtrl
+    # A S D F G H J K L
+    30: 0x04, 31: 0x16, 32: 0x07, 33: 0x09, 34: 0x0A,
+    35: 0x0B, 36: 0x0D, 37: 0x0E, 38: 0x0F,
+    39: 0x33, 40: 0x34, 41: 0x35, 42: 0xE1, 43: 0x31,  # ; ' ` LeftShift \
+    # Z X C V B N M
+    44: 0x1D, 45: 0x1B, 46: 0x06, 47: 0x19, 48: 0x05, 49: 0x11, 50: 0x10,
+    51: 0x36, 52: 0x37, 53: 0x38, 54: 0xE5,  # , . / RightShift
+    55: 0x55, 56: 0xE2, 57: 0x2C, 58: 0x39,  # KP* LeftAlt Space CapsLock
+    # F1 - F10
+    59: 0x3A, 60: 0x3B, 61: 0x3C, 62: 0x3D, 63: 0x3E,
+    64: 0x3F, 65: 0x40, 66: 0x41, 67: 0x42, 68: 0x43,
+    69: 0x53, 70: 0x47,  # NumLock ScrollLock
+    # keypad 7 8 9 - 4 5 6 + 1 2 3 0 .
+    71: 0x5F, 72: 0x60, 73: 0x61, 74: 0x56, 75: 0x5C, 76: 0x5D, 77: 0x5E,
+    78: 0x57, 79: 0x59, 80: 0x5A, 81: 0x5B, 82: 0x62, 83: 0x63,
+    86: 0x64,  # the extra ISO key next to LeftShift (< > on Nordic layouts)
+    87: 0x44, 88: 0x45,  # F11 F12
+    96: 0x58, 97: 0xE4, 98: 0x54, 99: 0x46, 100: 0xE6,  # KPEnter RightCtrl KP/ PrintScreen AltGr
+    102: 0x4A, 103: 0x52, 104: 0x4B,  # Home Up PageUp
+    105: 0x50, 106: 0x4F,  # Left Right
+    107: 0x4D, 108: 0x51, 109: 0x4E,  # End Down PageDown
+    110: 0x49, 111: 0x4C,  # Insert Delete
+    119: 0x48,  # Pause
+    125: 0xE3, 126: 0xE7, 127: 0x65,  # LeftSuper RightSuper Menu
+}
+
+
+def usage(button):
+    """HID usage for an X keycode, or None if the key is not supported."""
+    return _EVDEV.get(button - X_OFFSET)
