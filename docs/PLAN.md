@@ -24,7 +24,7 @@ server USB  <--micro USB (HID + power)--- Pico W: CircuitPython, port 24800
 2. Boot keyboard over USB. **Done.**
 3. Deskflow over Wi-Fi. **Done.**
 4. Key forwarding. **Done**; still to check in BIOS.
-5. Encryption and authentication, laptop connects to the Pico. Built.
+5. Encryption and authentication, laptop connects to the Pico. **Done.**
 6. Hardening: one launcher script, a stable way to find the Pico, web workflow
    off outside development.
 7. Mouse: absolute positioning.
